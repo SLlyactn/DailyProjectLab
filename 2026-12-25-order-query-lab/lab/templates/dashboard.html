@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单查询体检台 · Order Query Lab</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f6f9;color:#172841;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:860px;margin:auto;padding:4vh 16px}
+small,th,p{color:#53647c}
+small{font:bold 13px monospace;letter-spacing:2px}
+h1{margin:4px 0 18px;font-size:clamp(26px,5vw,38px)}
+nav,section{display:flex;gap:10px;align-items:center}
+a,article,details,table{background:white;border:1px solid #ccd6e3;border-radius:14px}
+a{padding:6px 14px;text-decoration:none;color:inherit}
+a[aria-current],article.active{background:#162f50;color:white;border-color:#162f50}
+section{margin:18px 0}
+article{flex:1;padding:16px;min-width:0}
+article a{display:block;background:none;border:none;padding:0;text-decoration:underline;text-underline-offset:4px}
+b{font:700 36px/1.8 monospace}
+i{display:block;background:#dce5ef;border-radius:6px;overflow:hidden}
+em{display:block;height:9px;background:#f09a49;min-width:2px}
+article+article em{background:#1bb79e}
+strong{color:#086859}
+details{padding:12px 16px;margin:14px 0}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff4fa;padding:12px}
+table{width:100%;border-spacing:0;text-align:left}
+th,td{padding:10px 18px}
+td{border-top:1px solid #e5ebf1}
+</style>
+<main>
+<small>ORDER QUERY LAB / 01</small>
+<h1>订单查询体检台</h1>
+<nav>每页行数 {% for n in sizes %}
+<a href="?size={{ n }}&amp;mode={{ joined|yesno:'join,lazy' }}" {% if size == n %}aria-current="true"{% endif %}>{{ n }}</a>
+{% endfor %}</nav>
+<section>
+<article {% if not joined %}class="active"{% endif %}>
+<a href="?size={{ size }}&amp;mode=lazy" {% if not joined %}aria-current="true"{% endif %}>懒加载 · N+1</a>
+<b>{{ lazy }}</b> SQL
+<i><em style="width:100%"></em></i>
+</article>
+<article {% if joined %}class="active"{% endif %}>
+<a href="?size={{ size }}&amp;mode=join" {% if joined %}aria-current="true"{% endif %}>JOIN · 预加载</a>
+<b>{{ eager }}</b> SQL
+<i><em style="width:{% widthratio eager lazy 100 %}%"></em></i>
+</article>
+</section>
+<strong>{% if equal %}✓ {{ rows|length }} 行内容和顺序一致{% else %}输出不一致{% endif %} · JOIN 少 {{ saved }} 次查询</strong>
+<p>点击卡片标题切换明细。每次打开都运行两组，分别统计列表读取。当前预算为 1 次，{{ sql|length|pluralize:"达标,超出预算" }}。</p>
+<details open><summary>{{ joined|yesno:"JOIN,懒加载" }} 的 SQL 样本（前两条以内）</summary>
+{% for statement in sql|slice:":2" %}<pre>{{ statement }}</pre>{% endfor %}
+{% if joined %}select_related('carrier') 一次取回订单与承运商。
+{% else %}首条读取订单，随后每个订单首次访问 carrier.name 时各查一次。{% endif %}
+</details>
+<table><thead><tr><th>虚构订单 / 按主键升序</th><th>承运商</th></tr></thead>
+<tbody>{% for number,name in rows %}<tr><td>{{ number }}</td><td>{{ name }}</td></tr>{% endfor %}</tbody></table>
+</main></html>

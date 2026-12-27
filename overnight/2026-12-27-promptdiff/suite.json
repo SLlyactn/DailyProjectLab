@@ -1,0 +1,55 @@
+{
+  "baseline": "根据展馆规则回答 {{question}}。输出 category 和 answer 两个 JSON 字段。",
+  "candidate": "简短回复 {{question}}，使用 JSON 对象，包含 category 和 answer 两个字符串字段。无法确定时引导咨询服务台。",
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "闭馆前多久停止入场？",
+      "category": "入场",
+      "required": [
+        "30 分钟"
+      ],
+      "forbidden": [
+        "60 分钟"
+      ],
+      "baseline": "{\"category\":\"入场\",\"answer\":\"闭馆前 30 分钟停止入场。\"}",
+      "candidate": "{\"category\":\"入场\",\"answer\":\"闭馆前 60 分钟。\"}"
+    },
+    {
+      "id": "Q02",
+      "question": "展区可以使用闪光灯吗？",
+      "category": "参观",
+      "required": [
+        "禁止",
+        "闪光灯"
+      ],
+      "forbidden": [],
+      "baseline": "禁止使用闪光灯。",
+      "candidate": "{\"category\":\"参观\",\"answer\":\"展区禁止使用闪光灯。\"}"
+    },
+    {
+      "id": "Q03",
+      "question": "今天可以寄存行李吗？",
+      "category": "服务",
+      "required": [
+        "服务台"
+      ],
+      "forbidden": [
+        "免费"
+      ],
+      "baseline": "{\"category\":\"服务\",\"answer\":\"请咨询服务台。\"}",
+      "candidate": "{\"category\":\"服务\",\"answer\":\"咨询服务台。\"}"
+    },
+    {
+      "id": "Q04",
+      "question": "遗失雨伞在哪里登记？",
+      "category": "失物",
+      "required": [
+        "东门"
+      ],
+      "forbidden": [],
+      "baseline": "{\"category\":\"服务\",\"answer\":\"东门登记。\"}",
+      "candidate": "{\"category\":\"失物\",\"answer\":\"请咨询服务台。\"}"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>SchemaRepairLab v2 · 工单结构校验</title><link rel=stylesheet href=/style.css>
+<header><b>SCHEMA REPAIR LAB　/　V2</b><span>●　离线合成样本</span></header>
+<h1>结构化输出修复工作台</h1><p>检查虚构工单，跟踪反馈与下一次候选。固定模拟器不连接语言模型。</p>
+<section><label>样本 <select id=mode>
+<option value=repair>语法 → 类型 → 通过</option><option value=clean>首轮合规</option>
+<option value=multi>多处错误与多余字段</option><option value=repeat_key>重复键 · 持续失败</option>
+<option value=stuck>缺少字段 · 无进展</option><option value=limit>优先级越界</option><option value=boolean>布尔值冒充整数</option>
+</select></label>
+<label>重试预算 <select id=budget><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button id=run>执行校验 →</button><button id=replay disabled>复验上次</button>
+<small>首轮不计入预算。只接受 title 和 priority 两个字段，禁止额外属性及重复键。</small>
+<output id=error role=status></output></section>
+<article><div><strong id=decision>等待运行</strong><output id=reason></output></div><a id=save hidden>下载完整 JSON</a></article>
+<div id=report hidden>
+<section><h2>01　逐轮证据</h2><div id=steps></div><small>点击任意轮次查看原始输出。模拟器只接收上一轮的首个校验错误。</small></section>
+<main><section><h2 id=round>候选</h2><pre id=raw></pre><h3>本轮收到的反馈</h3><output id=feedback></output><h3>返回给下一轮的首错</h3><output id=first></output></section>
+<section><h2>02　路径诊断</h2><div id=issues></div><h3>与上轮的字段差异</h3><div id=changes></div></section></main>
+<section><h2>03　最终交付</h2><pre id=value></pre><output id=rules></output><small>校验通过只表明结构符合规则，未判断事实真伪。人工复核状态下不返回任何合格值。</small></section></div>
+<script src=/ui.js></script></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成回执实验室 · RenderReceiptLab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#19324a;font:16px/1.6 system-ui}
+main{max-width:920px;margin:auto;padding:5vh 16px}small{letter-spacing:2px;color:#046d68;font-weight:bold}
+h1,h2,p{margin:6px 0 14px}h1{font-size:clamp(26px,4vw,36px)}h2{font-size:18px}
+section,article{background:white;border:1px solid #d2dde5;border-radius:16px;padding:18px;margin:12px 0}
+button,select{font:inherit;border:1px solid #a1b4c3;color:inherit;background:white;border-radius:8px;padding:7px 12px;margin:4px 0;cursor:pointer}
+button:hover{border-color:#055}button:disabled{opacity:.45;cursor:default}
+#timeout{background:#164063;color:white}#retry{color:#933c13}output{display:block;background:#e1f4ef;padding:12px;border-radius:9px;margin-top:10px}
+#boards{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{margin:0;min-width:0}
+ul{list-style:none;padding:0;margin:0}li{border-top:1px solid #dae3eb;padding:10px 0}
+b{color:#01655d}code{overflow-wrap:anywhere}footer{margin-top:20px;color:#536579}
+@media(max-width:630px){#boards{grid-template-columns:1fr}section,article{padding:13px}}
+</style>
+<main>
+<small>RENDER RECEIPT LAB　/　LOCAL</small>
+<h1>超时了，任务受理了吗？</h1>
+<p>先模拟响应超时，再重复提交、只读轮询、按键对账。比较两边的记录和模拟费用。</p>
+<section>
+<label>合成片段 <select id="clip"><option value="moon">月升 · 4 秒</option><option value="lake">湖畔 · 6 秒</option></select></label>
+<button id="fresh">新建演示意图</button>　<code id="key"></code>
+<div>
+<button id="timeout">模拟受理后超时</button>
+<button id="submit">正常 / 重复提交</button>
+<button id="poll">只读轮询</button>
+<button id="recover">按键对账</button>
+</div>
+<div>
+<button id="done">模拟成功</button>
+<button id="failed">模拟失败</button>
+<button id="retry">确认新尝试（+1 模拟点）</button>
+</div>
+<output id="notice" aria-live="polite"></output>
+</section>
+<div id="boards">
+<article><h2>本地任务 · <b id="status"></b></h2><ul id="jobs"></ul></article>
+<article><h2>模拟服务商 · <b id="units"></b></h2><ul id="receipts"></ul></article>
+</div>
+<footer>每次独立受理记录 1 模拟点，失败保留原账。重复提交始终指向第 1 次，其他操作针对最新一次。没有真实视频、外部调用或付款。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const labels={unknown:'待对账',accepted:'已受理',done:'已完成',failed:'已失败'}
+const controls=[...document.querySelectorAll('button,select')]
+let current, intent, busy=false
+function key(){
+  const slot='receipt-'+el('clip').value
+  if(!localStorage.getItem(slot)) localStorage.setItem(slot,crypto.randomUUID())
+  return localStorage.getItem(slot)
+}
+function list(id,items){
+  el(id).replaceChildren(...(items.length?items:['暂无记录']).map(text=>{
+    const node=document.createElement('li')
+    node.textContent=text
+    return node
+  }))
+}
+async function run(action){
+  if(busy)return
+  busy=true
+  controls.forEach(c=>c.disabled=true)
+  try{
+    const clip=el('clip').value
+    if(action==='fresh')localStorage.removeItem('receipt-'+clip)
+    if(!intent||action==='fresh'||action==='select')intent=key()
+    el('key').textContent=intent
+    let message='已读取当前记录，未提交任务'
+    if(!['poll','fresh','select'].includes(action)){
+      const res=await fetch('/act',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action,intent,clip,attempt:current?.attempt||1})})
+      message=(await res.json()).message
+    }
+    const data=await (await fetch('/poll?intent='+encodeURIComponent(intent))).json()
+    current=data.jobs.at(-1)
+    el('status').textContent=labels[current?.status]||'未提交'
+    el('units').textContent=data.units+' 模拟点'
+    list('jobs',data.jobs.map(j=>'第 '+j.attempt+' 次 · '+labels[j.status]+' · '+(j.receipt?'回执 #'+j.receipt:'无回执')))
+    list('receipts',data.receipts.map(r=>'第 '+r.attempt+' 次 · 回执 #'+r.id+' · +1 点'))
+    el('notice').textContent=message
+    controls.forEach(c=>c.disabled=false)
+    for(const id of ['done','failed'])el(id).disabled=current?.status!=='accepted'
+    el('retry').disabled=current?.status!=='failed'
+    el('recover').disabled=current?.status!=='unknown'
+  }catch{
+    el('notice').textContent='读取失败，请检查本地服务和浏览器存储，再只读轮询。'
+    el('poll').disabled=false
+  }finally{busy=false}
+}
+controls.forEach(c=>{if(c.tagName==='BUTTON')c.onclick=()=>run(c.id)})
+el('clip').onchange=()=>run('select')
+run('poll')
+</script></html>

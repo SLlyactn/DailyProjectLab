@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QualityOpsDesk v2 · 订单质量门禁</title><link rel=stylesheet href=/style.css>
+<header><strong>▥　QUALITY OPS　 /　 W</strong><span>●　127.0.0.1　·　本地</span></header>
+<h1>订单质量工作台</h1><p>QualityOpsDesk v2　/　虚构的海岛票务 · 每张 25 积分，会员满 100 减 10。</p>
+<main><section><h2>01　候选版本</h2>
+<label>定价实现 <select id=profile><option value=defect>缺陷版 · 门槛偏移</option><option value=fixed>修复版 · 含边界</option></select></label>
+<label>单测集 <select id=suite><option value=full>完整 · 8 例</option><option value=smoke>冒烟 · 4 例</option></select></label>
+<label>行覆盖下限 <select id=gate><option>100</option><option>95</option><option>80</option></select> %</label>
+<div><button id=run>运行流水线 →</button><button class=secondary id=fix>切换修复版并复验</button></div>
+<small>每轮独立 Python 进程和内存库。切换版本只改变预设。</small></section>
+<section><h2>02　手动复现</h2><label>张数 <select id=qty><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+<label><input type=checkbox checked id=member> 会员</label><button id=preview>试算</button>
+<output id=amount>试算四张会员票，预期 90 积分。</output><small>仅调用所选版本定价函数，独立于流水线。</small></section></main>
+<div id=notice role=status></div>
+<article id=banner><div><small>最近查看的报告</small><h2 id=verdict>尚未执行</h2><output id=meta>先运行缺陷版，展开失败证据，再切换修复版。</output></div><a hidden download=quality-run.json id=save>导出当前 JSON</a></article>
+<div id=report hidden>
+<section><h2>03　阶段时间线</h2><div id=timeline></div><output id=diff></output></section>
+<main><section><h2>04　定位证据</h2><output id=diagnosis></output><div id=checks></div></section>
+<section><h2>05　定价函数覆盖</h2><output id=metric></output><p>行号 / 命中次数 / 源码　·　仅统计单测阶段</p><div id=source></div></section></main>
+<section><h2>06　复验历史</h2><small>本页保留最近 10 轮，刷新清空。点击切换只读报告，不改变上方预设。</small><div id=history></div></section>
+<section id="pairs"><h2>07　两轮证据对比</h2>
+<small>默认上轮 → 最新。可任选两轮，独立于上方单轮查看。新运行会重置对比。</small>
+<div id="selectors" hidden>
+<label>基线 A <select id="leftRun"></select></label>
+<button class="secondary" id="swap">交换方向</button>
+<label>复验 B <select id="rightRun"></select></label>
+</div>
+<output id="compareMessage" role="status"></output>
+<div id="pairBody" hidden>
+<div id="comparison"></div>
+<button id="copyPair">复制摘要</button><a id="savePair" download>下载两轮报告</a>
+<details id="textPanel"><summary>查看可复验文本 · 省略保持通过的明细</summary>
+<textarea aria-label="对比报告" id="pairText" readonly rows="10"></textarea></details>
+</div></section>
+</div>
+<script src=/compare.js></script><script src=/ui.js></script></html>

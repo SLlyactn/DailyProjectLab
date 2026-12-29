@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>渡隙 · GameStateQA</title><link rel=stylesheet href=/style.css>
+<header><b>◈　GAME STATE QA</b><span>本地双轨　/　01</span></header>
+<div class=hero><div><h1>渡隙 <em>护盾失效的那一拍</em></h1><p>操控探测器前往东侧出口。护盾从拾取当拍起有效 3 拍，入雷格时判定。14 拍内到达即通关。</p></div>
+<div><label>地图种子 <select id=seed><option>42</option><option>73</option></select></label>
+<button id=reset>从起点玩</button></div></div>
+<section id=arena>
+<div class=toolbar><label>回归脚本 <select id=example>
+<option value=expiry>护盾到期 · 临界帧</option><option value=safe>冲刺穿越 · 正常通关</option>
+<option value=late>晚到一拍</option><option value=block>边界与岩壁</option>
+<option value=cooldown>连续冲刺冷却</option><option value=timeout>关卡超时</option></select></label>
+<button id=load>载入脚本</button><button id=first>跳至首次偏差</button></div>
+<div class=boards>
+<div class=panel><h2>缺陷版 <span id=faultState></span></h2><div id=fault class=grid></div><output id=faultInfo></output></div>
+<div class=panel><h2>修复版 <span id=fixedState></span></h2><div id=fixed class=grid></div><output id=fixedInfo></output></div>
+</div>
+<div class=legend>● 探测器　◇ 护盾　✳ 雷格　▧ 岩壁　◎ 出口　·　坐标从左上 (0,0) 开始</div>
+<div class=toolbar><strong id=tick></strong><button id=prev aria-label="上一拍">‹</button><input id=seek type=range min=0 aria-label="回放进度"><button id=next aria-label="下一拍">›</button><button id=play>从头回放</button></div>
+<div id=timeline></div>
+<div id=controls class=toolbar><button id=L>←</button><button id=U>↑</button><button id=D>↓</button><button id=R>→</button><button id=W>等待 W</button><button id=X>右冲 X</button></div>
+<small>每个动作推进一拍。右冲逐格前进两格，之后两拍冷却。方向键、W、X 或点击按钮操作。回看时输入会截断后续动作。切换地图会重置。</small></section>
+<div class=lower><section><h2>断言与首个偏差</h2><output id=summary role=status></output><h3>当前帧证据</h3><output id=checks></output><h3>可复现步骤</h3><output id=steps></output></section>
+<section><h2>缺陷复验</h2><p>先载入“护盾到期”，对照第 3、4 拍。再载入“冲刺穿越”，检查最后一个有效帧。观察位置、关卡结果和冷却变化。</p>
+<a id=report>下载对照报告</a><a id=log>下载重放序列</a>
+<label class=file>载入本项目的重放 JSON<input id=file type=file accept=".json"></label><output id=message></output>
+<small>只在本页读取最多 1 KB 的动作序列。固定地图、离散时钟、教学用合成缺陷，无外部游戏或账号。</small></section></div>
+<section class=regression><h2>回归检查点 <button id=suite>运行六条回归</button></h2>
+<small>每条脚本都用预先写定的坐标与关卡状态检查指定帧，并核对过程断言。点击结果可回到对应棋盘。</small>
+<output id=score></output><div id=matrix></div></section>
+<script src=/game.js></script><script src=/ui.js></script></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndexPulse v2 · 索引版本台</title><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script></head>
+<body><main>
+<header><strong><svg viewBox="0 0 36 36" width="32" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#066655"/><path d="M6 19h6l4-11 5 20 3-9h6" fill="none" stroke="#cffb9b" stroke-width="2.8"/></svg>IndexPulse</strong><span id="health">读取 SQLite…</span></header>
+<div class="intro"><div><small>01 / INDEX LIFECYCLE</small><h1>潮汐港 · 索引版本台</h1><p>改动文档，检查重算成本，再核对原文。离线词项检索，无向量与生成模型。</p></div>
+<button id="export">导出快照 ↓</button></div>
+<section class="summary"><div><small id="checkpoint">本次刷新</small><h2 id="total">—</h2><span id="edits"></span></div>
+<div id="bars"></div></section>
+<p id="message" role="status"></p>
+<div class="workspace">
+<section><div class="row"><h2>语料草稿</h2><button id="sample">载入变更样例</button></div>
+<p>空行分段。提交以整份草稿为准，移除的文档会随提交删除。</p>
+<div class="row"><select id="docs" aria-label="选择文档"></select><button id="add">＋ 新增</button><button id="remove">移除</button></div>
+<label for="name">文档 ID</label><input id="name" maxlength="62">
+<label for="body">正文</label><textarea id="body" maxlength="5000" rows="7"></textarea>
+<p id="meta"></p>
+<div class="row"><button id="apply" class="primary">提交增量刷新</button><button id="fail">模拟中断</button><button id="reset">初始样例</button></div>
+</section>
+<section><div class="row"><h2>检索来源</h2><small id="version"></small></div>
+<p>检索仅使用已提交索引。点出处可查看原文位置。</p>
+<label for="mode">检索模式</label>
+<select id="mode"><option value="loose">词项召回 · 兼容原版</option><option value="evidence">原文核验 · 同行完整短语</option></select>
+<p>试搜“夜航通行证”，再切换模式。核验只证明字面出处。</p>
+<form id="query" class="row"><input aria-label="关键词" id="q" value="通行证" maxlength="100" required><button class="primary">检索</button></form>
+<p id="proof" role="status"></p><div id="results" aria-live="polite"></div></section>
+</div>
+<section class="history"><div class="row"><h2>版本差异</h2><select id="start" aria-label="旧版本"></select> → <select id="end" aria-label="新版本"></select></div>
+<p>V0 为空库。绿色为加入，红色为移出。每次有变更的提交生成一个持久化检查点。</p><div id="changes"></div></section>
+<footer>INDEXPULSE / SQLite · 学习实验 · 仅限合成数据</footer>
+</main></body></html>

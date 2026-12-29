@@ -8,6 +8,7 @@
 | 2026-12-26 | [Context Budget Lab](./2026-12-26-context-budget-lab/) · [Headroom](https://github.com/headroomlabs-ai/headroom) | 合成日志可逆折叠后从 1331 降至 242 个 UTF-8 字节，如何保留错误与顺序？仅测字节，未测 token 或费用。 |
 | 2026-12-27 | [ETag Lab](./2026-12-27-etag-lab/) · [Werkzeug](https://github.com/pallets/werkzeug) | 复查模型目录时，为什么 304 的响应体为空，客户端仍能读到输出上限？ |
 | 2026-12-28 | [RenderReceiptLab](./2026-12-28-render-receipt-lab/) · [Celery](https://github.com/celery/celery) | 视频生成已受理却超时，怎样按原意图对账，区分重复提交和新尝试？ |
+| 2026-12-29 | [LockExplainLab](./2026-12-29-lock-explain-lab/) · [uv](https://github.com/astral-sh/uv) | 从传递依赖冲突回溯到可行版本，区分无解与预算不足，复查锁定元数据。开发于 12 月 29 日，2026-12-29 发布。 |
 
 ## 独立练习公开副本
 
@@ -24,3 +25,12 @@ GateTrace 和 PromptDiff 于 2026-12-27 开发并公开。下列项目使用虚�
 | --- | --- | --- |
 | [QualityOpsDesk v2](./overnight/2026-12-28-qualityopsdesk-v2/) | [Jenkins](https://github.com/jenkinsci/jenkins) | 对照两轮运行，区分缺陷修复与门槛调整。 |
 | [SchemaRepairLab v2](./overnight/2026-12-27-schemarepairlab-v2/) | [Instructor](https://github.com/567-labs/instructor) | 逐轮检查模拟结构化输出，复验修复结果与重试预算。 |
+
+### 2026-12-29 发布的独立练习
+
+以下两个项目均于 2026-12-28 开发，使用合成样例。
+
+| 项目 | 参考来源 | 试验内容 |
+| --- | --- | --- |
+| [GameStateQA · 渡隙](./overnight/2026-12-28-gamestateqa/) | [GUT](https://github.com/bitwes/Gut) | 重放同一串操作，定位护盾过期的首个状态差异。 |
+| [IndexPulse v2](./overnight/2026-12-28-indexpulse-v2/) | [LlamaIndex](https://github.com/run-llama/llama_index) | 对照段落检索和逐行原文核验，复现写入失败后的事务回滚。 |

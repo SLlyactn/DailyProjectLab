@@ -9,6 +9,7 @@
 | 2026-12-27 | [ETag Lab](./2026-12-27-etag-lab/) · [Werkzeug](https://github.com/pallets/werkzeug) | 复查模型目录时，为什么 304 的响应体为空，客户端仍能读到输出上限？ |
 | 2026-12-28 | [RenderReceiptLab](./2026-12-28-render-receipt-lab/) · [Celery](https://github.com/celery/celery) | 视频生成已受理却超时，怎样按原意图对账，区分重复提交和新尝试？ |
 | 2026-12-29 | [LockExplainLab](./2026-12-29-lock-explain-lab/) · [uv](https://github.com/astral-sh/uv) | 从传递依赖冲突回溯到可行版本，区分无解与预算不足，复查锁定元数据。开发于 12 月 29 日，2026-12-29 发布。 |
+| 2026-12-30 | [AlertWindowLab](./2026-12-30-alert-window-lab/) · [Prometheus](https://github.com/prometheus/prometheus) | 用合成队列深度回放告警，比较触发等待和恢复保持如何影响开启与解除时刻。 |
 
 ## 独立练习公开副本
 
@@ -34,3 +35,10 @@ GateTrace 和 PromptDiff 于 2026-12-27 开发并公开。下列项目使用虚�
 | --- | --- | --- |
 | [GameStateQA · 渡隙](./overnight/2026-12-28-gamestateqa/) | [GUT](https://github.com/bitwes/Gut) | 重放同一串操作，定位护盾过期的首个状态差异。 |
 | [IndexPulse v2](./overnight/2026-12-28-indexpulse-v2/) | [LlamaIndex](https://github.com/run-llama/llama_index) | 对照段落检索和逐行原文核验，复现写入失败后的事务回滚。 |
+
+### 2026-12-30 发布的独立练习
+
+| 项目 | 参考来源 | 试验内容 |
+| --- | --- | --- |
+| [DatasetLeakCheckLab](./overnight/2026-12-30-dataset-leak-check-lab/) | [scikit-learn](https://github.com/scikit-learn/scikit-learn) | 找出跨切分重复、组泄漏和时间问题，预览隔离后的样本分布。 |
+| [CursorDriftLab](./overnight/2026-12-30-cursor-drift-lab/) | [Prisma](https://github.com/prisma/orm) | 在两页读取之间插入或删除数据，比较偏移量、键集与读快照。 |

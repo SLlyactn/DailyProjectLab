@@ -10,6 +10,7 @@
 | 2026-12-28 | [RenderReceiptLab](./2026-12-28-render-receipt-lab/) · [Celery](https://github.com/celery/celery) | 视频生成已受理却超时，怎样按原意图对账，区分重复提交和新尝试？ |
 | 2026-12-29 | [LockExplainLab](./2026-12-29-lock-explain-lab/) · [uv](https://github.com/astral-sh/uv) | 从传递依赖冲突回溯到可行版本，区分无解与预算不足，复查锁定元数据。开发于 12 月 29 日，2026-12-29 发布。 |
 | 2026-12-30 | [AlertWindowLab](./2026-12-30-alert-window-lab/) · [Prometheus](https://github.com/prometheus/prometheus) | 用合成队列深度回放告警，比较触发等待和恢复保持如何影响开启与解除时刻。 |
+| 2026-12-31 | [ReservoirAuditLab](./2026-12-31-reservoir-audit-lab/) · [DuckDB](https://github.com/duckdb/duckdb) | 数据流长度未知时怎样均匀抽取固定行数？穷举抽签路径检查每种组合。 |
 
 ## 独立练习公开副本
 
@@ -42,3 +43,10 @@ GateTrace 和 PromptDiff 于 2026-12-27 开发并公开。下列项目使用虚�
 | --- | --- | --- |
 | [DatasetLeakCheckLab](./overnight/2026-12-30-dataset-leak-check-lab/) | [scikit-learn](https://github.com/scikit-learn/scikit-learn) | 找出跨切分重复、组泄漏和时间问题，预览隔离后的样本分布。 |
 | [CursorDriftLab](./overnight/2026-12-30-cursor-drift-lab/) | [Prisma](https://github.com/prisma/orm) | 在两页读取之间插入或删除数据，比较偏移量、键集与读快照。 |
+
+### 2026-12-31 发布的独立练习
+
+| 项目 | 参考来源 | 试验内容 |
+| --- | --- | --- |
+| [FeatureAsOfLab](./overnight/2026-12-30-feature-as-of-lab/) | [Feast](https://github.com/feast-dev/feast) | 按事件时间和可见时间回放迟到、更正及撤回，识别未来信息泄漏。 |
+| [TestOrderIsolationLab](./overnight/2026-12-30-test-order-isolation-lab/) | [pytest](https://github.com/pytest-dev/pytest) | 枚举六项操作的执行顺序，缩短能复现失败的前缀，再用状态隔离对照。 |

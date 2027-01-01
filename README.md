@@ -11,6 +11,7 @@
 | 2026-12-29 | [LockExplainLab](./2026-12-29-lock-explain-lab/) · [uv](https://github.com/astral-sh/uv) | 从传递依赖冲突回溯到可行版本，区分无解与预算不足，复查锁定元数据。开发于 12 月 29 日，2026-12-29 发布。 |
 | 2026-12-30 | [AlertWindowLab](./2026-12-30-alert-window-lab/) · [Prometheus](https://github.com/prometheus/prometheus) | 用合成队列深度回放告警，比较触发等待和恢复保持如何影响开启与解除时刻。 |
 | 2026-12-31 | [ReservoirAuditLab](./2026-12-31-reservoir-audit-lab/) · [DuckDB](https://github.com/duckdb/duckdb) | 数据流长度未知时怎样均匀抽取固定行数？穷举抽签路径检查每种组合。 |
+| 2027-01-01 | [JoinBudgetLab](./2027-01-01-join-budget-lab/) · [pandas](https://github.com/pandas-dev/pandas) | 在内连接前识别重复键，比较空键策略并检查输出行数预算。 |
 
 ## 独立练习公开副本
 
@@ -50,3 +51,7 @@ GateTrace 和 PromptDiff 于 2026-12-27 开发并公开。下列项目使用虚�
 | --- | --- | --- |
 | [FeatureAsOfLab](./overnight/2026-12-30-feature-as-of-lab/) | [Feast](https://github.com/feast-dev/feast) | 按事件时间和可见时间回放迟到、更正及撤回，识别未来信息泄漏。 |
 | [TestOrderIsolationLab](./overnight/2026-12-30-test-order-isolation-lab/) | [pytest](https://github.com/pytest-dev/pytest) | 枚举六项操作的执行顺序，缩短能复现失败的前缀，再用状态隔离对照。 |
+
+### 2027-01-01 发布的独立练习
+
+[PartReplayLab](./overnight/2027-01-01-part-replay-lab/) · [Hypothesis](https://pypi.org/project/hypothesis/6.179.0/) · 回放 1554 条合成分片请求路径，检查重试、冲突与完成状态。
